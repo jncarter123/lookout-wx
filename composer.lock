@@ -3913,16 +3913,16 @@
         },
         {
             "name": "saloonphp/rate-limit-plugin",
-            "version": "v2.5.2",
+            "version": "v2.5.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/saloonphp/rate-limit-plugin.git",
-                "reference": "aed5ff488e4dc2b7c1fc19ba40e16f139d658126"
+                "reference": "180c3f757f556da3f9db9988814e7369ee6f0580"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/saloonphp/rate-limit-plugin/zipball/aed5ff488e4dc2b7c1fc19ba40e16f139d658126",
-                "reference": "aed5ff488e4dc2b7c1fc19ba40e16f139d658126",
+                "url": "https://api.github.com/repos/saloonphp/rate-limit-plugin/zipball/180c3f757f556da3f9db9988814e7369ee6f0580",
+                "reference": "180c3f757f556da3f9db9988814e7369ee6f0580",
                 "shasum": ""
             },
             "require": {
@@ -3959,9 +3959,9 @@
             "description": "Handle rate limits beautifully in your Saloon API integrations or SDKs",
             "homepage": "https://github.com/sammyjo20",
             "support": {
-                "source": "https://github.com/saloonphp/rate-limit-plugin/tree/v2.5.2"
+                "source": "https://github.com/saloonphp/rate-limit-plugin/tree/v2.5.3"
             },
-            "time": "2026-09-18T21:26:39+00:00"
+            "time": "2026-10-15T21:04:05+00:00"
         },
         {
             "name": "saloonphp/saloon",
