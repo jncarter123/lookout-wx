@@ -55,15 +55,12 @@ jobs:
         env:
           BROADCAST_CONNECTION: log
 
+      # Dependency audits run daily in audit.yml, not here: an advisory with no
+      # fix yet would fail every PR, and the automerge job below would stall.
       - name: Run tests
         run: php vendor/bin/pest
         env:
           BROADCAST_CONNECTION: log
-
-      - name: Audit dependencies
-        run: |
-          composer audit
-          npm audit --omit=dev
 
   # Builds the image and brings the whole compose stack up (MySQL and Redis
   # included), so a change that breaks the image, the migrations on MySQL, or
