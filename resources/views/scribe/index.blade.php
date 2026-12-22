@@ -71,7 +71,10 @@
                     <a href="#endpoints">Endpoints</a>
                 </li>
                                     <ul id="tocify-subheader-endpoints" class="tocify-subheader">
-                                                    <li class="tocify-item level-2" data-unique="endpoints-GETapi-nws-alerts-active">
+                                                    <li class="tocify-item level-2" data-unique="endpoints-GETapi-health-horizon">
+                                <a href="#endpoints-GETapi-health-horizon">Check whether Horizon is processing queues.</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="endpoints-GETapi-nws-alerts-active">
                                 <a href="#endpoints-GETapi-nws-alerts-active">GET /api/nws/alerts/active — as NWS's /alerts/active.</a>
                             </li>
                                                                                 <li class="tocify-item level-2" data-unique="endpoints-GETapi-nws-alerts--id-">
@@ -103,7 +106,7 @@
     </ul>
 
     <ul class="toc-footer" id="last-updated">
-        <li>Last updated: September 27, 2026</li>
+        <li>Last updated: December 22, 2026</li>
     </ul>
 </div>
 
@@ -126,7 +129,140 @@ You can switch the language used with the tabs at the top right (or from the nav
 
     
 
-                                <h2 id="endpoints-GETapi-nws-alerts-active">GET /api/nws/alerts/active — as NWS&#039;s /alerts/active.</h2>
+                                <h2 id="endpoints-GETapi-health-horizon">Check whether Horizon is processing queues.</h2>
+
+<p>
+</p>
+
+<p>For external monitoring. <code>status</code> is <code>running</code> while a Horizon master is up, <code>inactive</code> when
+none is, <code>paused</code> when every master is paused, and <code>unreachable</code> when Horizon's state in
+Redis cannot be read. Anything but <code>running</code> answers 503.</p>
+
+<span id="example-requests-GETapi-health-horizon">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request GET \
+    --get "https://lookout.example.com/api/health/horizon" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json"</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "https://lookout.example.com/api/health/horizon"
+);
+
+const headers = {
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+
+fetch(url, {
+    method: "GET",
+    headers,
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-GETapi-health-horizon">
+            <blockquote>
+            <p>Example response (200):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;status&quot;: &quot;running&quot;,
+    &quot;masters&quot;: 1
+}</code>
+ </pre>
+            <blockquote>
+            <p>Example response (503):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;status&quot;: &quot;inactive&quot;,
+    &quot;masters&quot;: 0
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-GETapi-health-horizon" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-GETapi-health-horizon"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-GETapi-health-horizon"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-GETapi-health-horizon" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-GETapi-health-horizon">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-GETapi-health-horizon" data-method="GET"
+      data-path="api/health/horizon"
+      data-authed="0"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-health-horizon', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-GETapi-health-horizon"
+                    onclick="tryItOut('GETapi-health-horizon');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-GETapi-health-horizon"
+                    onclick="cancelTryOut('GETapi-health-horizon');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-GETapi-health-horizon"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-green">GET</small>
+            <b><code>api/health/horizon</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="GETapi-health-horizon"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="GETapi-health-horizon"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        </form>
+
+                    <h2 id="endpoints-GETapi-nws-alerts-active">GET /api/nws/alerts/active — as NWS&#039;s /alerts/active.</h2>
 
 <p>
 </p>
@@ -173,7 +309,7 @@ fetch(url, {
             <pre><code class="language-http">content-type: application/geo+json
 cache-control: max-age=30, public
 x-ratelimit-limit: 60
-x-ratelimit-remaining: 57
+x-ratelimit-remaining: 59
 access-control-allow-origin: *
  </code></pre></details>         <pre>
 
@@ -189,7 +325,7 @@ access-control-allow-origin: *
     &quot;type&quot;: &quot;FeatureCollection&quot;,
     &quot;features&quot;: [],
     &quot;title&quot;: &quot;Current watches, warnings, and advisories&quot;,
-    &quot;updated&quot;: &quot;2026-09-27T07:27:29+00:00&quot;
+    &quot;updated&quot;: &quot;2026-12-22T16:30:12+00:00&quot;
 }</code>
  </pre>
     </span>
@@ -313,12 +449,12 @@ fetch(url, {
             <pre><code class="language-http">content-type: application/problem+json
 cache-control: no-cache, private
 x-ratelimit-limit: 60
-x-ratelimit-remaining: 56
+x-ratelimit-remaining: 58
 access-control-allow-origin: *
  </code></pre></details>         <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;correlationId&quot;: &quot;ef12f47c-ace7-4219-80da-8a312291ed81&quot;,
+    &quot;correlationId&quot;: &quot;92c389f9-cf41-40d5-b82f-f81278fe1371&quot;,
     &quot;title&quot;: &quot;Not Found&quot;,
     &quot;type&quot;: &quot;about:blank&quot;,
     &quot;status&quot;: 404,

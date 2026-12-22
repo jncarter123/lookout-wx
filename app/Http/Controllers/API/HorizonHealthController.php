@@ -14,6 +14,18 @@ use Illuminate\Http\JsonResponse;
  */
 class HorizonHealthController extends Controller
 {
+    /**
+     * Check whether Horizon is processing queues.
+     *
+     * For external monitoring. `status` is `running` while a Horizon master is up, `inactive` when
+     * none is, `paused` when every master is paused, and `unreachable` when Horizon's state in
+     * Redis cannot be read. Anything but `running` answers 503.
+     *
+     * @unauthenticated
+     *
+     * @response 200 {"status": "running", "masters": 1}
+     * @response 503 {"status": "inactive", "masters": 0}
+     */
     public function __invoke(HorizonHealthService $horizon): JsonResponse
     {
         $result = $horizon->check();
