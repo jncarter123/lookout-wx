@@ -2,8 +2,12 @@
 
 use App\Http\Controllers\API\AlertsController;
 use App\Http\Controllers\API\GeoController;
+use App\Http\Controllers\API\HorizonHealthController;
 use App\Http\Controllers\API\NwsCompatibleController;
 use Illuminate\Support\Facades\Route;
+
+// Public: polled by Icinga, see HorizonHealthController.
+Route::get('/health/horizon', HorizonHealthController::class);
 
 /*
 | NWS-compatible alert endpoints: the NWS API's /alerts/active and /alerts/{id}, in its
